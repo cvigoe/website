@@ -12,17 +12,20 @@ header { margin-bottom: 32px; }
 h1 { font-weight: normal; color: #2f5a46; margin: 0 0 6px; }
 header p { margin: 0 0 12px; color: #6d6552; }
 
-.clip { border-top: 1px solid #d6c9a8; padding: 18px 0; }
+.clip { border-top: 1px solid #e3d8bd; padding: 28px 0; }
 
 .quote { cursor: pointer; }
-.quote p { margin: 0 0 4px; }
-.quote .said { font-size: 19px; font-style: italic; }
-.quote .context { font-size: 13px; color: #9a9078; border-left: 2px solid #d6c9a8; padding-left: 8px; margin-bottom: 10px; }
-.quote .host { font-size: 15px; color: #8a8068; }
-.quote .who { display: block; font-size: 13px; font-style: normal; color: #8a8068; }
+.quote p { margin: 0; }
+.quote .context { font-size: 13px; line-height: 1.45; color: #9a9078; border-left: 2px solid #d6c9a8; padding-left: 8px; margin-bottom: 14px; }
+/* a question and its answer sit together; each new exchange gets a clear gap */
+.quote .host { font-size: 15px; line-height: 1.4; color: #8a8068; margin-top: 14px; }
+.quote .said { font-size: 18px; line-height: 1.45; font-style: italic; margin-top: 3px; }
+.quote .said + .said { margin-top: 14px; }
+.quote > :first-child { margin-top: 0; }
+.quote .who { display: block; font-size: 13px; font-style: normal; color: #8a8068; margin-bottom: 2px; }
 .quote:hover .said { color: #2f5a46; }
 
-.meta { font-size: 13px; color: #8a8068; margin-top: 6px; }
+.meta { font-size: 13px; color: #8a8068; margin-top: 14px; }
 .meta a { color: inherit; }
 
 .video { margin-top: 14px; aspect-ratio: 4 / 3; }
@@ -48,6 +51,14 @@ header p { margin: 0 0 12px; color: #6d6552; }
 #wheel .win { font-weight: bold; text-decoration: underline; }
 #wheel-caption { text-align: center; font-style: italic; color: #2f5a46; margin: 0 0 24px; min-height: 1.5em; }
 header a { color: inherit; }
+
+.row { display: flex; gap: 22px; align-items: flex-start; }
+.row .text { flex: 1; min-width: 0; }
+.thumb {
+  width: 132px; aspect-ratio: 4 / 3; object-fit: cover; flex: none; cursor: pointer;
+  border-radius: 2px;
+}
+@media (max-width: 520px) { .thumb { width: 96px; } }
 
 footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid #d6c9a8; font-size: 13px; color: #8a8068; }
 footer a { color: inherit; }

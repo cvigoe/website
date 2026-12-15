@@ -78,7 +78,18 @@ fetch("clips.json", { cache: "no-store" }).then(r => r.json()).then(clips => {
     meta.className = "meta";
     const who = [c.name, fmtDate(c.broadcast_date)].filter(Boolean).join(" · ");
     meta.innerHTML = `${who ? who + " · " : ""}<a href="${c.source_url}" target="_blank" rel="noopener">YouTube ${fmtTime(c.start)}</a>`;
-    div.append(q, meta);
+    const thumb = document.createElement("img");
+    thumb.className = "thumb";
+    thumb.src = `thumbs/${c.id}.jpg`;
+    thumb.alt = "";
+    thumb.onclick = () => toggle(div, c);
+    const row = document.createElement("div");
+    row.className = "row";
+    const text = document.createElement("div");
+    text.className = "text";
+    text.append(q, meta);
+    row.append(thumb, text);
+    div.append(row);
     list.appendChild(div);
   }
 });
